@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111112">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Gerenciar agendamento | Sabino Barber Shop</title>
+  <link rel="icon" href="/assets/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <script src="/confirm-dialog.js?v=1" defer></script>
+  <script src="/manage.js?v=3" defer></script>
+</head>
+<body>
+  <main class="manage-shell">
+    <a class="brand manage-brand" href="/" aria-label="Sabino Barber Shop, página inicial">
+      <img src="/assets/logo.webp" alt="Logo Sabino Barber Shop">
+      <span class="brand-type"><strong>Sabino Barber Shop</strong><small>BARBER SHOP</small></span>
+    </a>
+    <section class="manage-card" aria-labelledby="manage-title">
+      <span class="eyebrow">Sua visita à Sabino Barber Shop</span>
+      <h1 id="manage-title">Seu agendamento.</h1>
+      <p id="manage-intro" class="manage-intro">Carregando os dados do agendamento...</p>
+      <dl class="manage-details" id="manage-details" hidden>
+        <div><dt>Código</dt><dd id="manage-id">-</dd></div>
+        <div><dt>Cliente</dt><dd id="manage-customer">-</dd></div>
+        <div><dt>Serviço</dt><dd id="manage-service">-</dd></div>
+        <div><dt>Profissional</dt><dd id="manage-professional">-</dd></div>
+        <div><dt>Data</dt><dd id="manage-date">-</dd></div>
+        <div><dt>Horário</dt><dd id="manage-time">-</dd></div>
+        <div><dt>Status</dt><dd id="manage-status">-</dd></div>
+      </dl>
+      <p id="manage-message" class="manage-message" role="status" hidden></p>
+      <div class="manage-actions">
+        <button class="btn btn-wide" id="cancel-booking" type="button" hidden>Cancelar agendamento</button>
+        <a class="btn btn-outline btn-wide" id="contact-business" href="https://wa.me/5567991579508" target="_blank" rel="noopener noreferrer">Falar com a Sabino Barber Shop pelo WhatsApp ↗</a>
+        <a class="manage-back" href="/">Voltar ao site</a>
+      </div>
+    </section>
+    <p class="manage-footnote">Este link é pessoal. Não compartilhe com outras pessoas.</p>
+  </main>
+</body>
+</html>

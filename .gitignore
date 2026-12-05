@@ -1,0 +1,15 @@
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+.env
+node_modules/
+.DS_Store
+
+/data/
+.env.*
+!.env.example
+*.log
+*.db
+*.sqlite3
+.wrangler/
+.dev.vars*

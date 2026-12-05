@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111112">
+  <title>Painel administrativo | Sabino Barber Shop</title>
+  <link rel="icon" href="/assets/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css?v=4">
+  <script src="/confirm-dialog.js?v=1" defer></script>
+  <script src="/admin/admin.js?v=6" defer></script>
+</head>
+<body class="admin-body">
+  <main id="auth-shell" class="auth-shell">
+    <section class="auth-brand">
+      <img src="/assets/simbolo.webp" alt="Logo da Sabino Barber Shop">
+      <span>Sabino Barber Shop</span>
+      <p>Gestão da barbearia.</p>
+    </section>
+    <div class="auth-card">
+      <div id="auth-setup" hidden>
+        <span class="eyebrow">Primeiro acesso</span>
+        <h1>Criar administrador</h1>
+        <p>Crie a primeira conta administrativa da Sabino Barber Shop.</p>
+        <form id="setup-form" class="admin-form" autocomplete="off">
+          <label for="setup-name">Nome</label><input id="setup-name" name="name" type="text" maxlength="80" required autocomplete="off" autocapitalize="words" spellcheck="false">
+          <label for="setup-username">Usuário</label><input id="setup-username" name="username" type="text" minlength="4" maxlength="40" required autocomplete="off" autocapitalize="none" spellcheck="false">
+          <label for="setup-password">Senha</label><input id="setup-password" name="password" type="password" minlength="12" maxlength="200" required autocomplete="new-password">
+          <div id="setup-code-group" hidden>
+            <label for="setup-code">Código de configuração</label>
+            <input id="setup-code" name="setupCode" type="password" maxlength="200" autocomplete="off" disabled>
+          </div>
+          <small>Use pelo menos 12 caracteres.</small>
+          <button class="btn btn-wide" type="submit">Criar acesso administrativo</button>
+        </form>
+      </div>
+      <div id="auth-login" hidden>
+        <span class="eyebrow">Acesso restrito</span>
+        <h1>Painel da Sabino Barber Shop</h1>
+        <p>Entre com sua conta administrativa para continuar.</p>
+        <form id="login-form" class="admin-form" autocomplete="off">
+          <label for="login-username">Usuário</label><input id="login-username" name="username" required autocomplete="username">
+          <label for="login-password">Senha</label><input id="login-password" name="password" type="password" required autocomplete="current-password">
+          <button class="btn btn-wide" type="submit">Entrar no painel</button>
+        </form>
+        <button class="btn btn-secondary btn-wide auth-switch" id="show-register" type="button">Fazer registro</button>
+      </div>
+      <div id="auth-register" hidden>
+        <span class="eyebrow">Solicitar acesso</span>
+        <h1>Fazer registro</h1>
+        <p>O acesso só será liberado depois da aprovação do dono do painel. A conta aprovada será classificada como barbeiro.</p>
+        <form id="register-form" class="admin-form" autocomplete="off">
+          <label for="register-name">Nome completo</label><input id="register-name" name="name" type="text" maxlength="80" required autocomplete="off">
+          <label for="register-username">Usuário</label><input id="register-username" name="username" type="text" minlength="4" maxlength="40" pattern="[a-zA-Z0-9._-]{4,40}" required autocomplete="off" autocapitalize="none" spellcheck="false">
+          <label for="register-password">Senha</label><input id="register-password" name="password" type="password" minlength="12" maxlength="200" required autocomplete="new-password">
+          <small>Use pelo menos 12 caracteres. A senha será armazenada protegida.</small>
+          <button class="btn btn-wide" type="submit">Enviar solicitação</button>
+        </form>
+        <button class="btn btn-ghost btn-wide auth-switch" id="back-to-login" type="button">Voltar para acessar a conta</button>
+      </div>
+      <div id="auth-message" class="notice notice-error" role="alert" hidden></div>
+      <a class="back-public" href="/">← Voltar ao site público</a>
+    </div>
+  </main>
+
+  <div id="admin-app" class="admin-shell" hidden>
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.webp" alt="">
+        <div><strong>SABINO</strong><small>BARBER SHOP</small></div>
+        <button id="drawer-close" class="icon-button mobile-only" type="button" aria-label="Fechar menu">×</button>
+      </div>
+      <div class="sidebar-caption">GESTÃO DA BARBEARIA</div>
+      <nav class="side-nav" aria-label="Menu administrativo">
+        <button class="nav-link active" data-page="overview"><span class="nav-mark">01</span>Visão geral</button>
+        <button class="nav-link" data-page="appointments"><span class="nav-mark">02</span>Agendamentos</button>
+        <button class="nav-link" data-page="calendar"><span class="nav-mark">03</span>Agenda / calendário</button>
+        <button class="nav-link" data-page="customers"><span class="nav-mark">04</span>Clientes</button>
+        <span class="nav-divider">CADASTROS</span>
+        <button class="nav-link" data-page="services"><span class="nav-mark">05</span>Serviços</button>
+        <button class="nav-link" data-page="professionals"><span class="nav-mark">06</span>Profissionais</button>
+        <button class="nav-link" data-page="hours"><span class="nav-mark">07</span>Horários e bloqueios</button>
+        <span class="nav-divider">RECURSOS OPCIONAIS</span>
+        <button class="nav-link" data-page="plans"><span class="nav-mark">08</span>Mensalidades</button>
+        <button class="nav-link" data-page="memberships"><span class="nav-mark">09</span>Assinantes</button>
+        <span class="nav-divider">CONTA</span>
+        <button class="nav-link" data-page="settings"><span class="nav-mark">11</span>Configurações</button>
+        <button class="nav-link" data-page="accounts" id="owner-nav" hidden><span class="nav-mark">12</span>Contas e acessos</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="site-link">Abrir site público ↗</a>
+        <div class="sidebar-user">
+          <span class="user-avatar" id="user-initials">F</span>
+          <div><strong id="user-name">Administrador</strong><small id="user-role">Barbeiro</small></div>
+          <button id="logout-button" class="logout-button" type="button" title="Sair" aria-label="Sair">↪</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <button id="drawer-open" class="icon-button mobile-only" type="button" aria-label="Abrir menu">☰</button>
+        <div><span class="topbar-kicker">Sabino Barber Shop</span><h1 id="page-title">Visão geral</h1></div>
+        <div class="topbar-date" id="today-label"></div>
+      </header>
+
+      <main class="page-content">
+        <section class="page-view" data-view="overview">
+          <div class="welcome-row"><div><span class="eyebrow">Operação diária</span><h2>Resumo de hoje</h2><p>Indicadores calculados a partir dos registros do sistema.</p></div><button class="btn btn-secondary" id="refresh-overview" type="button">Atualizar dados</button></div>
+          <div class="kpi-grid">
+            <article class="kpi-card"><span>Agendamentos hoje</span><strong id="kpi-total">0</strong><small id="kpi-pending">0 confirmados</small></article>
+            <article class="kpi-card"><span>Concluídos hoje</span><strong id="kpi-completed">0</strong><small id="kpi-cancelled">0 cancelados</small></article>
+            <article class="kpi-card"><span>Clientes cadastrados</span><strong id="kpi-customers">0</strong><small>Registros no sistema</small></article>
+            <article class="kpi-card"><span>Mensalidades ativas</span><strong id="kpi-memberships">0</strong><small>Vigentes na data de hoje</small></article>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Próximos atendimentos</h3><p>Horários reservados pelos clientes.</p></div><button class="btn btn-small" data-go="appointments" type="button">Ver agenda</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Data e hora</th><th>Cliente</th><th>Serviço</th><th>Profissional</th><th>Status</th></tr></thead><tbody id="overview-upcoming"><tr><td colspan="5" class="empty-cell">Carregando...</td></tr></tbody></table></div>
+          </div>
+          <div class="notice notice-info"><strong>Importante:</strong> valores de atendimentos concluídos são calculados pelo preço registrado no momento da reserva. Mensalidades só contam como pagas quando um pagamento manual é lançado no sistema.</div>
+        </section>
+
+        <section class="page-view" data-view="appointments" hidden>
+          <div class="page-actions">
+            <div><span class="eyebrow">Atendimento</span><h2>Agendamentos</h2><p>Consulte os agendamentos confirmados automaticamente.</p></div>
+            <button class="btn" data-toggle="new-appointment" type="button">+ Novo agendamento</button>
+          </div>
+          <details class="form-panel" id="new-appointment">
+            <summary>Novo agendamento manual</summary>
+            <form id="appointment-form" class="admin-form grid-form">
+              <label>Nome do cliente<input name="name" maxlength="100" required></label>
+              <label>WhatsApp<input name="phone" type="tel" required></label>
+              <label>Serviço<select name="serviceId" id="appointment-service" required></select></label>
+              <label>Profissional<select name="professionalId" id="appointment-professional" required></select></label>
+              <label>Modalidade<select name="bookingType" id="appointment-type"><option value="service">Serviço avulso</option><option value="membership">Benefício de mensalidade</option></select></label>
+              <label id="appointment-membership-wrap" hidden>Mensalidade<select name="membershipId" id="appointment-membership"></select></label>
+              <label>Data<input name="date" id="appointment-date" type="date" required></label>
+              <label>Horário disponível<select name="time" id="appointment-time" required><option value="">Selecione serviço, profissional e data</option></select></label>
+              <label class="full-span">Observações<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+              <div class="form-actions full-span"><button class="btn" type="submit">Salvar agendamento</button><span class="form-hint">A disponibilidade é validada novamente pelo servidor ao salvar.</span></div>
+            </form>
+          </details>
+          <div class="filter-bar">
+            <input id="appointment-search" placeholder="Buscar cliente, telefone, serviço..." aria-label="Buscar agendamentos">
+            <input id="appointment-filter-date" type="date" aria-label="Filtrar por data">
+            <select id="appointment-filter-status" aria-label="Filtrar por status"><option value="active" selected>Agendamentos ativos</option><option value="">Todos os status</option><option value="pending">Pendente</option><option value="confirmed">Confirmado</option><option value="completed">Concluído</option><option value="cancelled">Cancelado</option><option value="no_show">Ausência</option></select>
+            <button class="btn btn-secondary btn-small" id="appointment-filter" type="button">Filtrar</button>
+          </div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Data / hora</th><th>Cliente</th><th>Serviço</th><th>Profissional</th><th>Modalidade</th><th>Status / ações</th></tr></thead><tbody id="appointments-table"><tr><td colspan="6" class="empty-cell">Carregando...</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="page-view" data-view="calendar" hidden>
+          <div class="page-actions"><div><span class="eyebrow">Organização</span><h2>Agenda / calendário</h2><p>Visualize os atendimentos por dia e registre os serviços realizados.</p></div><label class="month-picker">Mês<input type="month" id="calendar-month"></label></div>
+          <div class="calendar-layout"><div class="panel"><div class="calendar-weekdays"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div><div class="calendar-grid" id="calendar-grid"></div></div><div class="panel calendar-day-panel"><div class="panel-heading"><div><h3 id="calendar-day-title">Selecione um dia</h3><p id="calendar-day-count">Atendimentos do dia</p></div></div><div id="calendar-day-list" class="stack-list"><p class="empty-cell">Selecione uma data no calendário.</p></div></div></div>
+        </section>
+
+        <section class="page-view" data-view="customers" hidden>
+          <div class="page-actions"><div><span class="eyebrow">Relacionamento</span><h2>Clientes</h2><p>Cadastros criados a partir dos agendamentos.</p></div></div>
+          <div class="filter-bar"><input id="customer-search" placeholder="Buscar nome ou telefone"><button class="btn btn-secondary btn-small" id="customer-search-button" type="button">Buscar</button></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>WhatsApp</th><th>Atendimentos</th><th>Último atendimento</th><th>Ação</th></tr></thead><tbody id="customers-table"></tbody></table></div></div>
+        </section>
+
+        <section class="page-view" data-view="services" hidden>
+          <div class="page-actions"><div><span class="eyebrow">Catálogo</span><h2>Serviços</h2><p>Cadastre preços, duração e disponibilidade.</p></div></div>
+          <details class="form-panel" open><summary>Novo serviço / editar serviço</summary>
+            <form id="service-form" class="admin-form grid-form">
+              <input type="hidden" name="id">
+              <label>Nome<input name="name" maxlength="100" required></label>
+              <label>Preço (R$)<input name="price" inputmode="decimal" placeholder="45,00" required></label>
+              <label>Duração em minutos<input name="durationMinutes" type="number" min="5" max="480" step="5" placeholder="Ainda não definida"></label>
+              <label>Disponibilidade<select name="active"><option value="true">Disponível</option><option value="false">Inativo</option></select></label>
+              <label class="full-span">Descrição<textarea name="description" rows="2" maxlength="300"></textarea></label>
+              <div class="form-actions full-span"><button class="btn" type="submit">Salvar serviço</button><button class="btn btn-ghost" type="reset">Limpar</button></div>
+            </form>
+          </details>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Serviço</th><th>Preço</th><th>Duração</th><th>Status</th><th>Ações</th></tr></thead><tbody id="services-table"></tbody></table></div></div>
+        </section>
+
+        <section class="page-view" data-view="professionals" hidden>
+          <div class="page-actions"><div><span class="eyebrow">Equipe</span><h2>Profissionais</h2><p>Cadastre a equipe que poderá receber agendamentos.</p></div></div>
+          <details class="form-panel" open><summary>Novo profissional / editar</summary>
+            <form id="professional-form" class="admin-form grid-form">
+              <input type="hidden" name="id">
+              <label>Nome<input name="name" maxlength="100" required></label>
+              <label>WhatsApp do profissional<input name="phone" type="tel" inputmode="tel" placeholder="5567999999999"></label>
+              <label>Especialidade (opcional)<input name="specialty" maxlength="120"></label>
+              <label>Status<select name="active"><option value="true">Ativo</option><option value="false">Inativo</option></select></label>
+              <div class="form-actions"><button class="btn" type="submit">Salvar profissional</button><button class="btn btn-ghost" type="reset">Limpar</button></div>
+            </form>
+          </details>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Profissional</th><th>WhatsApp</th><th>Especialidade</th><th>Status</th><th>Ações</th></tr></thead><tbody id="professionals-table"></tbody></table></div></div>
+        </section>
+
+        <section class="page-view" data-view="hours" hidden>
+          <div class="page-actions"><div><span class="eyebrow">Disponibilidade</span><h2>Horários e bloqueios</h2><p>Defina os dias e horários de atendimento para liberar vagas na agenda.</p></div></div>
+          <div class="panel"><div class="panel-heading"><div><h3>Expediente semanal</h3><p>Altere os horários quando a barbearia confirmar uma mudança.</p></div></div><form id="hours-form" class="admin-form"><div id="hours-rows" class="hours-grid"></div><div class="form-actions"><button class="btn" type="submit">Salvar expediente</button></div></form></div>
+          <details class="form-panel" open><summary>Criar bloqueio de agenda</summary>
+            <form id="block-form" class="admin-form grid-form">
+              <label>Data<input type="date" name="date" required></label>
+              <label>Profissional<select name="professionalId" id="block-professional"><option value="">Toda a equipe</option></select></label>
+              <label>Início<input type="time" name="start" required></label>
+              <label>Fim<input type="time" name="end" required></label>
+              <label class="full-span">Motivo (opcional)<input name="reason" maxlength="120"></label>
+              <div class="form-actions full-span"><button class="btn" type="submit">Criar bloqueio</button></div>
+            </form>
+          </details>
+          <div class="panel"><div class="panel-heading"><div><h3>Bloqueios futuros</h3><p>Bloqueios não podem sobrepor agendamentos pendentes ou confirmados.</p></div></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Horário</th><th>Profissional</th><th>Motivo</th><th>Ação</th></tr></thead><tbody id="blocks-table"></tbody></table></div></div>
+        </section>
+
+        <section class="page-view" data-view="plans" hidden>
+          <div class="page-actions"><div><span class="eyebrow">Produto recorrente</span><h2>Planos mensais</h2><p>Edite condições e serviços incluídos somente após confirmação comercial.</p></div></div>
+          <details class="form-panel" open><summary>Cadastrar / editar plano</summary>
+            <form id="plan-form" class="admin-form grid-form">
+              <input type="hidden" name="id">
+              <label>Nome do plano<input name="name" required maxlength="100"></label>
+              <label>Valor (R$)<input name="price" inputmode="decimal" required placeholder="69,90"></label>
+              <label>Periodicidade<select name="periodicity"><option value="monthly">Mensal</option><option value="weekly">Semanal</option><option value="yearly">Anual</option></select></label>
+              <label>Limite de utilizações<input name="usageLimit" type="number" min="1" placeholder="Não configurado"></label>
+              <fieldset class="full-span"><legend>Serviços incluídos (configure apenas os confirmados)</legend><div id="plan-services" class="checkbox-grid"></div></fieldset>
+              <label class="full-span">Benefícios e condições<textarea name="benefits" maxlength="1000" rows="3" placeholder="Não presuma regras que a Sabino Barber Shop não confirmou."></textarea></label>
+              <label>Status<select name="active"><option value="true">Ativo</option><option value="false">Inativo</option></select></label>
+              <div class="form-actions"><button class="btn" type="submit">Salvar plano</button><button class="btn btn-ghost" type="reset">Limpar</button></div>
+            </form>
+          </details>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Plano</th><th>Valor</th><th>Serviços incluídos</th><th>Limite</th><th>Status</th><th>Ação</th></tr></thead><tbody id="plans-table"></tbody></table></div></div>
+        </section>
+
+        <section class="page-view" data-view="memberships" hidden>
+          <div class="page-actions"><div><span class="eyebrow">Gestão de assinantes</span><h2>Mensalidades</h2><p>Registre adesões e acompanhe seus ciclos. O sistema não cobra automaticamente.</p></div></div>
+          <details class="form-panel" open><summary>Registrar mensalidade de um cliente</summary>
+            <form id="membership-form" class="admin-form grid-form">
+              <label>Cliente<select name="customerId" id="membership-customer" required></select></label>
+              <label>Plano<select name="planId" id="membership-plan" required></select></label>
+              <label>Início do ciclo<input name="startDate" type="date" required></label>
+              <label>Fim do ciclo (opcional)<input name="endDate" type="date"></label>
+              <label>Status<select name="status"><option value="pending">Pendente</option><option value="active">Ativa</option><option value="paused">Pausada</option></select></label>
+              <label class="full-span">Observações<input name="notes" maxlength="500"></label>
+              <div class="form-actions full-span"><button class="btn" type="submit">Registrar mensalidade</button></div>
+            </form>
+          </details>
+          <details class="form-panel"><summary>Registrar pagamento manual</summary>
+            <form id="payment-form" class="admin-form grid-form">
+              <label>Mensalidade<select name="membershipId" id="payment-membership" required></select></label>
+              <label>Valor recebido (R$)<input name="amount" inputmode="decimal" required></label>
+              <label>Data<input name="paidOn" type="date" required></label>
+              <label>Meio de pagamento<input name="method" maxlength="40" placeholder="Ex.: dinheiro, Pix"></label>
+              <label class="full-span">Observação<input name="notes" maxlength="300"></label>
+              <div class="form-actions full-span"><button class="btn" type="submit">Registrar pagamento</button></div>
+            </form>
+          </details>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Plano</th><th>Vigência</th><th>Utilizações</th><th>Status</th><th>Ação</th></tr></thead><tbody id="memberships-table"></tbody></table></div></div>
+          <div class="panel"><div class="panel-heading"><div><h3>Pagamentos lançados</h3><p>Somente registros manuais realizados pela administração.</p></div></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Mensalidade</th><th>Valor</th><th>Meio</th><th>Observação</th></tr></thead><tbody id="payments-table"></tbody></table></div></div>
+        </section>
+
+        <section class="page-view" data-view="accounts" hidden>
+          <div class="page-actions"><div><span class="eyebrow">Controle de acesso</span><h2>Contas e acessos</h2><p>Somente o dono pode aprovar cadastros, excluir contas e transferir a posse do painel.</p></div></div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Solicitações de registro</h3><p>Novos acessos só entram depois da sua aprovação.</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Usuário</th><th>Solicitado em</th><th>Ações</th></tr></thead><tbody id="registration-requests-table"><tr><td colspan="4" class="empty-cell">Carregando...</td></tr></tbody></table></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Contas ativas</h3><p>O dono é único. Todas as demais contas têm classificação de barbeiro.</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Usuário</th><th>Classificação</th><th>Último acesso</th><th>Ações</th></tr></thead><tbody id="admin-accounts-table"><tr><td colspan="5" class="empty-cell">Carregando...</td></tr></tbody></table></div>
+          </div>
+          <div class="panel ownership-panel">
+            <div class="panel-heading"><div><h3>Transferir posse do painel</h3><p>A transferência remove a conta do dono atual e promove o barbeiro escolhido a dono. Esta ação não pode ser desfeita pelo antigo dono.</p></div></div>
+            <form id="ownership-transfer-form" class="admin-form grid-form">
+              <label>Novo dono<select name="targetAdminId" id="ownership-target" required><option value="">Selecione uma conta de barbeiro</option></select></label>
+              <label>Confirme sua senha atual<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+              <div class="form-actions full-span"><button class="btn btn-danger" type="submit">Transferir posse e excluir minha conta</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="page-view" data-view="settings" hidden>
+          <div class="page-actions"><div><span class="eyebrow">Segurança da conta</span><h2>Configurações</h2><p>Atualize o nome de exibição e a senha administrativa.</p></div></div>
+          <div class="panel settings-panel"><h3>Conta administrativa</h3><form id="settings-form" class="admin-form">
+            <label>Nome de exibição<input name="name" id="settings-name" maxlength="80" required></label>
+            <label>Senha atual<input name="currentPassword" type="password" autocomplete="current-password"></label>
+            <label>Nova senha<input name="newPassword" type="password" minlength="12" autocomplete="new-password" placeholder="Deixe em branco para manter a atual"></label>
+            <small>Uma nova senha deve ter pelo menos 12 caracteres. Ao alterá-la, as demais sessões serão encerradas.</small>
+            <button class="btn" type="submit">Salvar configurações</button>
+          </form></div>
+          <div class="panel" id="delete-own-account-panel" hidden>
+            <div class="panel-heading"><div><h3>Excluir minha conta</h3><p>Seu acesso será encerrado imediatamente. O histórico de atividades será preservado.</p></div></div>
+            <form id="delete-own-account-form" class="admin-form grid-form">
+              <label>Confirme sua senha atual<input name="password" type="password" autocomplete="current-password" required></label>
+              <div class="form-actions"><button class="btn btn-danger" type="submit">Excluir minha conta</button></div>
+            </form>
+          </div>
+          <div class="panel"><div class="panel-heading"><div><h3>Registro de atividade</h3><p>Alterações administrativas recentes.</p></div></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Administrador</th><th>Ação</th><th>Registro</th><th>Detalhes</th></tr></thead><tbody id="activity-table"></tbody></table></div></div>
+        </section>
+      </main>
+      <div id="toast" class="toast" role="status" hidden></div>
+    </div>
+  </div>
+</body>
+</html>
